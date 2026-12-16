@@ -1,1 +1,0 @@
-../../../../AppMetricaPlatform/AppMetricaPlatform/Sources/include/AppMetricaPlatform/AMAApplicationState.h

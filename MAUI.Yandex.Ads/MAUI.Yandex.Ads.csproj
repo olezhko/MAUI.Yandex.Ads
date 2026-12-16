@@ -28,6 +28,7 @@
 		<PackageReleaseNotes>
 1.0.2
 - Android: updated Yandex Mobile Ads SDK from 8.6.0 to 8.8.0.
+- iOS: updated Yandex Mobile Ads SDK from 8.6.0 to 8.8.0 (AppMetrica 7.0.0).
 - Android: removed unused package dependencies (AndroidX DataStore, Kotlin Parcelize Runtime, Kotlin StdLib Common).
 
 1.0.1

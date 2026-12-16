@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The solution (`MAUI.Yandex.Ads.slnx`) has three .NET projects plus a native Xcode project:
 
 - **`MAUI.Yandex.Ads/`**: the library (cross-platform control plus per-platform handlers).
-- **`native/`**: Xcode framework project `YandexAdsBridge`, a Swift wrapper around Yandex Mobile Ads SDK 8 (CocoaPods). Its output `native/build/YandexAdsBridge.xcframework` is committed.
+- **`native/`**: Xcode framework project `YandexAdsBridge`, a Swift wrapper around Yandex Mobile Ads SDK 8 (Swift Package Manager). Its output `native/build/YandexAdsBridge.xcframework` is committed.
 - **`MAUI.Yandex.Ads.iOS.Binding/`**: .NET iOS binding over `YandexAdsBridge.xcframework` (namespace `YandexAdsBridge`). The library references it only for `-ios` targets. Its `README.md` has the full iOS setup details.
 - **`MAUI.Yandex.Ads.Sample/`**: a MAUI sample app (based on the standard MAUI template) that references the library. It uses `<yandexAds:AdBannerView>` in `Pages/MainPage.xaml` and is where changes get tested by hand.
 
@@ -27,8 +27,8 @@ dotnet build MAUI.Yandex.Ads/MAUI.Yandex.Ads.csproj -f net10.0-ios   # macOS + X
 dotnet build MAUI.Yandex.Ads.Sample/MAUI.Yandex.Ads.Sample.csproj -f net10.0-android -t:Run
 dotnet build MAUI.Yandex.Ads.Sample/MAUI.Yandex.Ads.Sample.csproj -f net10.0-ios -t:Run       # simulator
 
-# Rebuild the native iOS wrapper (needs Xcode, CocoaPods, XcodeGen: brew install xcodegen cocoapods)
-native/build.sh   # xcodegen generate + pod install + archive device/simulator -> native/build/YandexAdsBridge.xcframework
+# Rebuild the native iOS wrapper (needs Xcode and XcodeGen: brew install xcodegen)
+native/build.sh   # xcodegen generate + resolve Swift packages + archive device/simulator -> native/build/YandexAdsBridge.xcframework
 ```
 
 There are no test projects.
@@ -53,7 +53,9 @@ An incremental iOS build does not always refresh the app bundle's `Info.plist`. 
 ### iOS native SDK (Swift wrapper + slim binding)
 
 - SDK 8 is Swift 6, and its ObjC surface is incomplete. `native/YandexAdsBridge/YandexAdsBridge.swift` exposes ObjC-friendly `YAB*` classes instead: `YABAds` (init and settings), `YABBannerAd`, `YABInterstitialAd` and `YABRewardedAd`. They are all `@MainActor`, so call them on the main thread.
-- `YandexAdsBridge` is a **dynamic** framework, and the pods (YandexMobileAds, AppMetrica*, DivKit) are statically linked into it. As a result the .NET side has one `NativeReference` and needs no linker flags. The pod version is pinned in `native/Podfile`. The Xcode project is generated from `native/project.yml`.
+- `YandexAdsBridge` is a **dynamic** framework, and the Swift packages (YandexMobileAds, AppMetrica*, KSCrash) are statically linked into it. As a result the .NET side has one `NativeReference` and needs no linker flags. The SDK version is pinned with `exactVersion` under `packages:` in `native/project.yml`, which also generates the Xcode project. Resolved versions are in `native/YandexAdsBridge.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
+- Xcode does not embed Swift package resource bundles into a framework. A post-build script in `project.yml` copies them (and the `YandexMobileAds` privacy manifest) into `YandexAdsBridge.framework`. Missing bundles crash at runtime ("unable to find bundle named YandexMobileAdsPackage_YandexMobileAdsWrapper"), so check the bundle list that `build.sh` prints.
+- Only `native/build/YandexAdsBridge.xcframework` is committed. The `.xcarchive` folders next to it are ignored.
 - `MAUI.Yandex.Ads.iOS.Binding/ApiDefinition.cs` is hand-written to match the `@objc(...)` selectors. To add an API: add Swift with `@objc(selector:)`, run `native/build.sh`, then add the matching `[Export("selector:")]`. The binding csproj runs `native/build.sh` automatically only when the xcframework is missing.
 - `Platforms/iOS/YandexFullscreenAds.cs` offers Task-based helpers for interstitial and rewarded ads. It is not wired into `UseYandexAds()`.
 - `MAUI.Yandex.Ads/Frameworks/YandexMobileAds.xcframework` is left over from an earlier direct binding. No project references it.

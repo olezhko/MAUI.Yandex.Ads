@@ -1,1 +1,0 @@
-../../../KSCrash/Sources/KSCrashRecording/include/KSCrashAppTransitionState.h

@@ -12,15 +12,26 @@ settings:
     # Swift 5 language mode keeps Swift 6 strict-concurrency issues as warnings
     # (the SDK itself is built with Swift 6 and uses MainActor isolation).
     SWIFT_VERSION: "5.0"
-    # CocoaPods' [CP] script phases do not work with user script sandboxing.
+    # The post-build script below reads package bundles from BUILT_PRODUCTS_DIR.
     ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+# Yandex Mobile Ads SDK via Swift Package Manager (pulls AppMetrica and KSCrash).
+# SPM links these statically into YandexAdsBridge.framework, so the .NET side
+# needs only ONE framework. Bump the SDK version here.
+packages:
+  YandexMobileAds:
+    url: https://github.com/yandexmobile/yandex-ads-sdk-ios
+    exactVersion: 8.8.0
 
 targets:
   YandexAdsBridge:
-    type: framework            # dynamic framework: all static pods get linked INTO it
+    type: framework            # dynamic framework: the static SPM packages get linked INTO it
     platform: iOS
     sources:
       - path: YandexAdsBridge
+    dependencies:
+      - package: YandexMobileAds
+        product: YandexMobileAds
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.YandexAdsBridge
@@ -35,4 +46,27 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
         CODE_SIGNING_ALLOWED: NO         # the .NET app build re-signs embedded frameworks
+    postBuildScripts:
+      # Xcode embeds Swift package resource bundles (<Package>_<Target>.bundle) only into
+      # apps, not frameworks. Copy them into the framework root: Bundle.module in the
+      # statically linked package code looks next to the framework that contains it.
+      - name: Embed Swift package resource bundles
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          dest="$TARGET_BUILD_DIR/$WRAPPER_NAME"
+          for b in "$BUILT_PRODUCTS_DIR"/*_*.bundle; do
+            [ -d "$b" ] || continue
+            rm -rf "$dest/$(basename "$b")"
+            cp -RL "$b" "$dest/"   # -L: in archive builds these are symlinks
+          done
+          # Static binary frameworks (YandexMobileAds) carry a PrivacyInfo.xcprivacy that is
+          # lost when they are linked. Keep it as <Name>_PrivacyInfo.bundle, the same layout CocoaPods used.
+          for f in "$BUILT_PRODUCTS_DIR"/*.framework; do
+            [ -f "$f/PrivacyInfo.xcprivacy" ] || continue
+            name=$(basename "$f" .framework)
+            [ "$name" = "$PRODUCT_NAME" ] && continue
+            mkdir -p "$dest/${name}_PrivacyInfo.bundle"
+            cp -L "$f/PrivacyInfo.xcprivacy" "$dest/${name}_PrivacyInfo.bundle/"
+          done
     scheme: {}

@@ -7,48 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AEE3214544B7F0EC7EBEE3A3 /* libPods-YandexAdsBridge.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4CF409FBDD0766D1AA8FE126 /* libPods-YandexAdsBridge.a */; };
+		79A8AB45D0130A7E81D37D5C /* YandexMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 10AAAD535F825C36CDA35075 /* YandexMobileAds */; };
 		C056D82743713DCF0E587289 /* YandexAdsBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA7DF1706590C7708A0282BA /* YandexAdsBridge.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		4CF409FBDD0766D1AA8FE126 /* libPods-YandexAdsBridge.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-YandexAdsBridge.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		69C20B18D5B92F81A328737B /* Pods-YandexAdsBridge.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YandexAdsBridge.debug.xcconfig"; path = "Target Support Files/Pods-YandexAdsBridge/Pods-YandexAdsBridge.debug.xcconfig"; sourceTree = "<group>"; };
 		75AF40BEB5424485F68428D1 /* YandexAdsBridge.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = YandexAdsBridge.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		9AF1435C37393A7BE4AF61FD /* Pods-YandexAdsBridge.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YandexAdsBridge.release.xcconfig"; path = "Target Support Files/Pods-YandexAdsBridge/Pods-YandexAdsBridge.release.xcconfig"; sourceTree = "<group>"; };
 		CA7DF1706590C7708A0282BA /* YandexAdsBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YandexAdsBridge.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		3DEDD08D69BFE1524DA36337 /* Frameworks */ = {
+		2C60A8C12223C8B5873AB95F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AEE3214544B7F0EC7EBEE3A3 /* libPods-YandexAdsBridge.a in Frameworks */,
+				79A8AB45D0130A7E81D37D5C /* YandexMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		369EE59CE88C38D5240F4CCF /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				69C20B18D5B92F81A328737B /* Pods-YandexAdsBridge.debug.xcconfig */,
-				9AF1435C37393A7BE4AF61FD /* Pods-YandexAdsBridge.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
-			sourceTree = "<group>";
-		};
-		490A3FB66D8AE2A3DE181395 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				4CF409FBDD0766D1AA8FE126 /* libPods-YandexAdsBridge.a */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		AE344CDB10B8034047DE2D2D /* YandexAdsBridge */ = {
 			isa = PBXGroup;
 			children = (
@@ -62,8 +41,6 @@
 			children = (
 				AE344CDB10B8034047DE2D2D /* YandexAdsBridge */,
 				E94C19E8F8707275780EDA1C /* Products */,
-				369EE59CE88C38D5240F4CCF /* Pods */,
-				490A3FB66D8AE2A3DE181395 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -82,16 +59,18 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = D49BEB184D7E4DB861EC982D /* Build configuration list for PBXNativeTarget "YandexAdsBridge" */;
 			buildPhases = (
-				0981131FC105C33FA19B18E6 /* [CP] Check Pods Manifest.lock */,
 				5C9CF2F54EA8B98AF04BBA2C /* Sources */,
-				3DEDD08D69BFE1524DA36337 /* Frameworks */,
-				6FBD76B7F31CA821FEFDB8A0 /* [CP] Copy Pods Resources */,
+				2C60A8C12223C8B5873AB95F /* Frameworks */,
+				0BC7F16BA2056B2DA0F8B4C0 /* Embed Swift package resource bundles */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = YandexAdsBridge;
+			packageProductDependencies = (
+				10AAAD535F825C36CDA35075 /* YandexMobileAds */,
+			);
 			productName = YandexAdsBridge;
 			productReference = 75AF40BEB5424485F68428D1 /* YandexAdsBridge.framework */;
 			productType = "com.apple.product-type.framework";
@@ -116,6 +95,9 @@
 			);
 			mainGroup = B33B80815942529658D5FF56;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7912A7ED34796EAE759481D9 /* XCRemoteSwiftPackageReference "yandex-ads-sdk-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E94C19E8F8707275780EDA1C /* Products */;
 			projectDirPath = "";
@@ -127,44 +109,24 @@
 /* End PBXProject section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		0981131FC105C33FA19B18E6 /* [CP] Check Pods Manifest.lock */ = {
+		0BC7F16BA2056B2DA0F8B4C0 /* Embed Swift package resource bundles */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
 			);
-			name = "[CP] Check Pods Manifest.lock";
+			name = "Embed Swift package resource bundles";
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-YandexAdsBridge-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		6FBD76B7F31CA821FEFDB8A0 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-YandexAdsBridge/Pods-YandexAdsBridge-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-YandexAdsBridge/Pods-YandexAdsBridge-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-YandexAdsBridge/Pods-YandexAdsBridge-resources.sh\"\n";
-			showEnvVarsInLog = 0;
+			shellScript = "set -e\ndest=\"$TARGET_BUILD_DIR/$WRAPPER_NAME\"\nfor b in \"$BUILT_PRODUCTS_DIR\"/*_*.bundle; do\n  [ -d \"$b\" ] || continue\n  rm -rf \"$dest/$(basename \"$b\")\"\n  cp -RL \"$b\" \"$dest/\"   # -L: in archive builds these are symlinks\ndone\n# Static binary frameworks (YandexMobileAds) carry a PrivacyInfo.xcprivacy that is\n# lost when they are linked. Keep it as <Name>_PrivacyInfo.bundle, like CocoaPods did.\nfor f in \"$BUILT_PRODUCTS_DIR\"/*.framework; do\n  [ -f \"$f/PrivacyInfo.xcprivacy\" ] || continue\n  name=$(basename \"$f\" .framework)\n  [ \"$name\" = \"$PRODUCT_NAME\" ] && continue\n  mkdir -p \"$dest/${name}_PrivacyInfo.bundle\"\n  cp -L \"$f/PrivacyInfo.xcprivacy\" \"$dest/${name}_PrivacyInfo.bundle/\"\ndone\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -303,7 +265,6 @@
 		};
 		D6F15E515B498524FE0E95C4 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9AF1435C37393A7BE4AF61FD /* Pods-YandexAdsBridge.release.xcconfig */;
 			buildSettings = {
 				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CODE_SIGNING_ALLOWED = NO;
@@ -336,7 +297,6 @@
 		};
 		DED29962A311629A17B5AE35 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 69C20B18D5B92F81A328737B /* Pods-YandexAdsBridge.debug.xcconfig */;
 			buildSettings = {
 				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CODE_SIGNING_ALLOWED = NO;
@@ -389,6 +349,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7912A7ED34796EAE759481D9 /* XCRemoteSwiftPackageReference "yandex-ads-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/yandexmobile/yandex-ads-sdk-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 8.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		10AAAD535F825C36CDA35075 /* YandexMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7912A7ED34796EAE759481D9 /* XCRemoteSwiftPackageReference "yandex-ads-sdk-ios" */;
+			productName = YandexMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 659D24CE92202B28DC68562C /* Project object */;
 }

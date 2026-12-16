@@ -3,7 +3,7 @@
 Native Library Interop ("slim binding") setup, in three layers:
 
 ```
-native/   Xcode framework project (Swift wrapper) + Podfile  →  YandexAdsBridge.xcframework
+native/   Xcode framework project (Swift wrapper) + SPM      →  YandexAdsBridge.xcframework
 binding/  .NET iOS binding project (ApiDefinition.cs)          →  YandexAdsBridge.Binding.dll
 app/      .NET MAUI app using banner / interstitial / rewarded
 ```
@@ -14,31 +14,39 @@ app/      .NET MAUI app using banner / interstitial / rewarded
   MainActor-isolated types) and it drags in AppMetrica*, DivKit facade and resource bundles.
 - The wrapper (`YAB*` classes) exposes only ObjC-friendly types (NSObject, UIView,
   UIViewController, NSString, NSError, blocks), so `ApiDefinition.cs` stays tiny and stable.
-- The wrapper is a **dynamic** framework and the pods are **static** libs linked into it, so
-  .NET references exactly one framework; all transitive pods, system frameworks and linker
-  flags are resolved by Xcode/CocoaPods, not by you in MSBuild.
+- The wrapper is a **dynamic** framework and the Swift packages (YandexMobileAds, AppMetrica,
+  KSCrash) are **static** libs linked into it, so .NET references exactly one framework; all
+  transitive packages, system frameworks and linker flags are resolved by Xcode/SPM, not by
+  you in MSBuild.
 
 ## Requirements (from Yandex docs + .NET)
 
-- macOS, Xcode 16.4+ (SDK 8 requirement), CocoaPods, XcodeGen (`brew install xcodegen cocoapods`)
+- macOS, Xcode 16.4+ (SDK 8 requirement), XcodeGen (`brew install xcodegen`)
 - .NET 10 SDK + `dotnet workload install maui`
 - Deployment target iOS 15.0 (SDK needs 13+; 15 avoids Swift-concurrency back-deploy issues)
 
-## 1. Native: Xcode library project + pod install
+## 1. Native: Xcode framework project + Swift Package Manager
+
+The SDK comes from the Swift package `https://github.com/yandexmobile/yandex-ads-sdk-ios`
+(product `YandexMobileAds`). Its version is pinned in `native/project.yml` (`packages:`);
+the resolved versions of all packages are in
+`YandexAdsBridge.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
 
 ```bash
 cd native
-xcodegen generate          # creates YandexAdsBridge.xcodeproj from project.yml
-pod install                # creates YandexAdsBridge.xcworkspace (YandexMobileAds 8.6.0)
-open YandexAdsBridge.xcworkspace   # optional: build once in Xcode to check
-./build.sh                 # does all of the above + archives device & simulator → build/YandexAdsBridge.xcframework
+xcodegen generate              # creates YandexAdsBridge.xcodeproj from project.yml
+open YandexAdsBridge.xcodeproj # optional: build once in Xcode to check
+./build.sh                     # does the above + resolves packages + archives device & simulator → build/YandexAdsBridge.xcframework
 ```
 
-Prefer creating the project by hand? Xcode → New Project → iOS → **Framework**, name
-`YandexAdsBridge`, then set: iOS 15.0, *Build Libraries for Distribution* = NO,
-*Skip Install* = NO, *User Script Sandboxing* = NO, *Other Linker Flags* += `-ObjC`,
-add `YandexAdsBridge/YandexAdsBridge.swift`, put the `Podfile` next to the `.xcodeproj`,
-run `pod install`, and use `./build.sh` (it skips XcodeGen if the project already exists).
+To bump the SDK: change `exactVersion` in `project.yml`, run `./build.sh`, commit
+`project.yml`, `Package.resolved` and `build/YandexAdsBridge.xcframework`.
+
+Xcode only embeds Swift package resource bundles into apps, not frameworks. The target's
+post-build script (in `project.yml`) therefore copies every `<Package>_<Target>.bundle` into
+`YandexAdsBridge.framework`, plus `YandexMobileAds_PrivacyInfo.bundle` with the privacy
+manifest of the static `YandexMobileAds` binary. Without this the SDK crashes at runtime with
+"unable to find bundle named YandexMobileAdsPackage_YandexMobileAdsWrapper".
 
 `build.sh` prints the generated `Headers/YandexAdsBridge-Swift.h` and the exported `YAB*`
 classes so you can confirm the binding surface.
@@ -87,16 +95,9 @@ Replace them with your `R-M-XXXXX-YY` IDs before release.
 Console.app → filter `Subsystem = com.mobile.ads.ads.sdk`, `Category = Integration`.
 You should see the SDK resource bundle being enabled, SDK init, and SKAdNetwork found.
 
-If the log says the SDK **resource bundle is missing**: CocoaPods copies it into
-`YandexAdsBridge.framework`; if the SDK looks in the main bundle instead, copy the `*.bundle`
-found by `build.sh` into the app and add to `YandexAdsSample.csproj`:
-
-```xml
-<BundleResource Include="..\..\native\Pods\YandexMobileAds\static\YandexMobileAds.xcframework\MobileAdsBundle.bundle\**"
-                Link="MobileAdsBundle.bundle\%(RecursiveDir)%(Filename)%(Extension)" />
-```
-
-(the path/bundle name is from the pod's podspec; check `native/Pods/YandexMobileAds` for the actual one).
+If the log says the SDK **resource bundle is missing**: check that `build.sh` listed
+`YandexMobileAdsPackage_YandexMobileAdsWrapper.bundle` among the bundles inside the framework
+(see the post-build script above).
 
 ## Gotchas
 

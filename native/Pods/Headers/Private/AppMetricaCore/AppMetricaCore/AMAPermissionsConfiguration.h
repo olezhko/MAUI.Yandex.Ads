@@ -1,1 +1,0 @@
-../../../../AppMetricaCore/AppMetricaCore/Sources/Permissions/AMAPermissionsConfiguration.h

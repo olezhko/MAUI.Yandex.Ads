@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
     <RootNamespace>YandexAdsBridge</RootNamespace>
-    <!-- Builds the xcframework automatically if it's missing (needs Xcode, CocoaPods). -->
+    <!-- Builds the xcframework automatically if it's missing (needs Xcode; XcodeGen optional). -->
     <YabNativeDir>$(MSBuildThisFileDirectory)../native/</YabNativeDir>
     <YabXcframework>$(YabNativeDir)build/YandexAdsBridge.xcframework</YabXcframework>
   </PropertyGroup>
@@ -18,7 +18,7 @@
 
   <!--
     The wrapper is a DYNAMIC framework with YandexMobileAds, AppMetrica and DivKit
-    statically linked inside, so it is the only native reference needed.
+    statically linked inside (Swift packages), so it is the only native reference needed.
     The framework is embedded into the app's Frameworks/ folder automatically.
   -->
   <ItemGroup>

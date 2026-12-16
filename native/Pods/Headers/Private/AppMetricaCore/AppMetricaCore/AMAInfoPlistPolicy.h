@@ -1,1 +1,0 @@
-../../../../AppMetricaCore/AppMetricaCore/Sources/Configuration/AMAInfoPlistPolicy.h

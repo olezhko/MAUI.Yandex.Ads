@@ -1,1 +1,0 @@
-../../../../AppMetricaCore/AppMetricaCore/Sources/Database/Scheme/AMATableDescriptionProvider.h

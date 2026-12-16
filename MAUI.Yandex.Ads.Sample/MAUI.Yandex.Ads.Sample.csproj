@@ -78,4 +78,9 @@
 	  <ProjectReference Include="..\MAUI.Yandex.Ads\MAUI.Yandex.Ads.csproj" />
 	</ItemGroup>
 
+	<!-- The library references the binding with PrivateAssets="all", so the app references it directly to use YABAds in AppDelegate. -->
+	<ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
+	  <ProjectReference Include="..\MAUI.Yandex.Ads.iOS.Binding\MAUI.Yandex.Ads.iOS.Binding.csproj" />
+	</ItemGroup>
+
 </Project>

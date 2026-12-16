@@ -1,1 +1,0 @@
-../../../../AppMetricaCrashes/AppMetricaCrashes/Sources/include/AppMetricaCrashes/AMACrashBacktrace.h

@@ -1,1 +1,0 @@
-../../../KSCrash/Sources/KSCrashRecordingCore/include/KSSymbolicator.h
