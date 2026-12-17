@@ -17,7 +17,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<PackageId>LATec.MAUI.Yandex.Ads</PackageId>
-		<Version>1.0.1</Version>
+		<Version>1.0.2</Version>
 		<Authors>Aleh Ladyka</Authors>
 		<Description>Yandex Mobile Ads banner control (AdBannerView) for .NET MAUI on Android and iOS.</Description>
 		<PackageTags>maui;yandex;ads;banner;android;ios</PackageTags>
@@ -26,6 +26,11 @@
 		<RepositoryType>git</RepositoryType>
 		<PackageProjectUrl>https://github.com/olezhko/MAUI.Yandex.Ads</PackageProjectUrl>
 		<PackageReleaseNotes>
+1.0.2
+- Android: updated Yandex Mobile Ads SDK from 8.6.0 to 8.8.0.
+- iOS: updated Yandex Mobile Ads SDK from 8.6.0 to 8.8.0 (AppMetrica 7.0.0).
+- Android: removed unused package dependencies (AndroidX DataStore, Kotlin Parcelize Runtime, Kotlin StdLib Common).
+
 1.0.1
 - Android: updated Yandex Mobile Ads SDK from 7.18.6 to 8.6.0 (AppMetrica 8.5.1).
 - Android: removed dependencies the SDK no longer uses (DivKit, Yatagan, AndroidSVG, Media3 ExoPlayer), which makes apps smaller.
@@ -52,7 +57,8 @@
 
   <!-- Yandex Android SDK via Maven -->
   <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-    <AndroidMavenLibrary Include="com.yandex.android:mobileads" Version="8.6.0" />
+    <!-- Versions after 8.6.0 are published only to the Yandex Maven repository, not Maven Central. -->
+    <AndroidMavenLibrary Include="com.yandex.android:mobileads" Version="8.8.0" Repository="https://ads.maven.yandex.net/" />
 
     <AndroidMavenLibrary Include="com.yandex.varioqub:appmetrica-adapter" Version="0.6.0" Bind="false" />
     <AndroidMavenLibrary Include="com.yandex.varioqub:analytic-adapter" Version="0.6.0" Bind="false" />
@@ -124,9 +130,6 @@
     <PackageReference Include="Xamarin.AndroidX.Core.Core.Ktx">
       <Version>1.18.0</Version>
     </PackageReference>
-    <PackageReference Include="Xamarin.AndroidX.DataStore">
-      <Version>1.2.1</Version>
-    </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.RecyclerView">
       <Version>1.4.0.5</Version>
     </PackageReference>
@@ -151,14 +154,8 @@
     <PackageReference Include="Xamarin.JavaX.Inject">
       <Version>1.0.0.23</Version>
     </PackageReference>
-    <PackageReference Include="Xamarin.Kotlin.Parcelize.Runtime">
-      <Version>2.3.20</Version>
-    </PackageReference>
     <PackageReference Include="Xamarin.Kotlin.StdLib">
       <Version>2.3.20</Version>
-    </PackageReference>
-    <PackageReference Include="Xamarin.Kotlin.StdLib.Common">
-      <Version>2.0.21.7</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Kotlin.StdLib.Jdk8">
       <Version>2.3.20</Version>

@@ -1,1 +1,0 @@
-../../../../AppMetricaAdSupport/AppMetricaAdSupport/Sources/include/AppMetricaAdSupport/AMAAdController.h

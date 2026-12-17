@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds YandexAdsBridge.xcframework (device + simulator) from the CocoaPods workspace.
+# Builds YandexAdsBridge.xcframework (device + simulator). The Yandex SDK comes from Swift Package Manager.
 # Output: native/build/YandexAdsBridge.xcframework  (consumed by the .NET binding project)
 set -euo pipefail
 
@@ -16,8 +16,8 @@ elif [ ! -d "$NAME.xcodeproj" ]; then
   exit 1
 fi
 
-# 2. Install pods -> creates $NAME.xcworkspace
-pod install --repo-update
+# 2. Resolve Swift packages (versions pinned in project.yml, resolved versions in Package.resolved)
+xcodebuild -resolvePackageDependencies -project "$NAME.xcodeproj" -scheme "$NAME"
 
 rm -rf "$OUT"
 mkdir -p "$OUT"
@@ -25,7 +25,7 @@ mkdir -p "$OUT"
 archive() {
   local destination="$1" path="$2"
   xcodebuild archive \
-    -workspace "$NAME.xcworkspace" \
+    -project "$NAME.xcodeproj" \
     -scheme "$NAME" \
     -configuration "$CONFIG" \
     -destination "$destination" \
@@ -51,7 +51,7 @@ xcodebuild -create-xcframework -allow-internal-distribution \
 FW="$OUT/ios.xcarchive/Products/Library/Frameworks/$NAME.framework"
 echo "--- Swift->ObjC header (used for ApiDefinition.cs):"
 ls "$FW/Headers"
-echo "--- Resource bundles inside the framework (SDK resources from [CP] Copy Pods Resources):"
+echo "--- Resource bundles inside the framework (SDK resources from the Swift packages):"
 find "$FW" -maxdepth 1 -name "*.bundle" -print || true
 echo "--- Exported Yandex wrapper classes:"
 nm -gU "$FW/$NAME" | grep -E "OBJC_CLASS_\\\$_YAB" || true

@@ -1,1 +1,0 @@
-../../../../AppMetricaCore/AppMetricaCore/Sources/ModulesAPI/AdRevenue/IronSource/AMAIronSourceImpressionDelegate.h

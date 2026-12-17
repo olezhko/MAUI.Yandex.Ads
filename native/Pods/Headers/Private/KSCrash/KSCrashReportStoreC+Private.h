@@ -1,1 +1,0 @@
-../../../KSCrash/Sources/KSCrashRecording/KSCrashReportStoreC+Private.h

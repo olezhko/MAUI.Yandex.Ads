@@ -1,1 +1,0 @@
-../../../../AppMetricaCore/AppMetricaCore/Sources/Model/Reporter/Serialization/AMAEventSerializer.h

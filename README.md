@@ -186,7 +186,7 @@ bash update_skad_ids.sh Platforms/iOS/Info.plist
 
 - After you change `Info.plist`, do a clean build (delete `bin/` and `obj/` for `net10.0-ios`) and reinstall the app. Incremental builds can keep the old plist in the app bundle.
 - To see SDK diagnostics, open Console.app and filter on `Subsystem = com.mobile.ads.ads.sdk`, `Category = Integration`.
-- To rebuild the native wrapper (contributors only), run `native/build.sh`. It needs Xcode, CocoaPods and XcodeGen. See `MAUI.Yandex.Ads.iOS.Binding/README.md`.
+- To rebuild the native wrapper (contributors only), run `native/build.sh`. It needs Xcode and XcodeGen. The Yandex SDK comes from Swift Package Manager. See `MAUI.Yandex.Ads.iOS.Binding/README.md`.
 
 ## License
 

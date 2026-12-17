@@ -1,1 +1,0 @@
-../../../../AppMetricaLog/AppMetricaLog/Sources/AMAComposedLogMessageFormatter.h

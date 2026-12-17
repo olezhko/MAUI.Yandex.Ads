@@ -1,1 +1,0 @@
-../../../../AppMetricaCore/AppMetricaCoreExtension/Sources/include/AppMetricaCoreExtension/AMAAdProviding.h

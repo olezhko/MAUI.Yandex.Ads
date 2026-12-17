@@ -1,1 +1,0 @@
-../../../../AppMetricaCrashes/AppMetricaCrashes/Sources/CrashModels/Crash/Thread/AMAStack.h

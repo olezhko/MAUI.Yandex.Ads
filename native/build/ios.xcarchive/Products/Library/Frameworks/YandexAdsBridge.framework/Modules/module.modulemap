@@ -1,3 +1,0 @@
-framework module YandexAdsBridge {
-  header "YandexAdsBridge-Swift.h"
-}

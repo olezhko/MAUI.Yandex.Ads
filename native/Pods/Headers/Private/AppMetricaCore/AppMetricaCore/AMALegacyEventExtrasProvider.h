@@ -1,1 +1,0 @@
-../../../../AppMetricaCore/AppMetricaCore/Sources/Database/Migration/Utilities/AMALegacyEventExtrasProvider.h
